@@ -252,7 +252,19 @@ a:focus-visible, input:focus-visible, audio:focus-visible {
 .episode-table a { font-weight: 650; text-decoration: none; }
 .episode-table a:hover { text-decoration: underline; }
 
-/* 7. Responsive layouts and reduced motion */
+/* 7. Episode description and native audio */
+.episode-detail { padding: 32px; }
+.episode-detail h1 { margin-top: 9px; font-size: clamp(28px, 3.5vw, 38px); line-height: 1.18; letter-spacing: -1.2px; }
+.episode-meta { margin-top: 11px; color: var(--muted); font-size: 13px; }
+.episode-description { margin-top: 25px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink); font-size: 15px; line-height: 1.8; }
+.episode-description p + p { margin-top: 15px; }
+.episode-description a { font-weight: 650; }
+.audio-panel { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+.audio-panel h2 { font-size: 16px; margin-bottom: 11px; }
+.audio-panel audio { display: block; width: 100%; }
+.audio-note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+/* 8. Responsive layouts and reduced motion */
 @media (max-width: 950px) {
     .podcast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .detail-page { gap: 20px; }
@@ -275,6 +287,7 @@ a:focus-visible, input:focus-visible, audio:focus-visible {
     .episode-table { min-width: 0; font-size: 12px; }
     .episode-table th, .episode-table td { padding: 10px 7px; }
     .episode-table td:first-child { width: 55%; }
+    .episode-detail { padding: 22px; }
 }
 @media (max-width: 520px) {
     .podcast-grid { grid-template-columns: 1fr; }
