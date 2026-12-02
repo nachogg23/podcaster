@@ -205,9 +205,58 @@ a:focus-visible, input:focus-visible, audio:focus-visible {
 .podcast-card__link:focus-visible .podcast-card__cover { transform: translateX(-50%) scale(1.05); }
 .podcast-card__link:active { transform: translateY(-1px) scale(0.985); }
 
-/* 5. Responsive layouts and reduced motion */
+/* 5. Shared detail layout and sidebar */
+.detail-page { display: flex; align-items: flex-start; gap: 30px; padding-block: 42px 60px; }
+.podcast-sidebar, .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.podcast-sidebar { flex: 0 0 265px; padding: 20px; }
+.sidebar-image { padding-bottom: 20px; }
+.sidebar-cover { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.sidebar-cover-link { display: block; border-radius: 10px; transition: opacity 180ms ease; }
+.sidebar-cover-link:hover { opacity: 0.86; }
+.sidebar-cover-link:active { opacity: 0.68; }
+.sidebar-identity { padding-block: 17px; border-block: 1px solid var(--line); }
+.sidebar-identity h2 { font-size: 21px; line-height: 1.25; }
+.sidebar-identity a { color: inherit; text-decoration: none; }
+.sidebar-identity a:hover { color: var(--accent); text-decoration: underline; }
+.sidebar-identity a:active { color: var(--accent-dark); }
+.sidebar-identity p { margin-top: 7px; font-size: 13px; color: var(--muted); }
+.sidebar-description { padding-top: 17px; }
+.sidebar-description h3 { font-size: 14px; }
+.sidebar-description p { margin-top: 7px; color: var(--muted); font-size: 14px; }
+.detail-content { flex: 1; min-width: 0; }
+
+/* 6. Episode counter and table */
+.episodes-summary { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 24px 28px; margin-bottom: 20px; }
+.episodes-summary h1 { margin-top: 3px; font-size: 30px; line-height: 1.2; letter-spacing: -0.8px; }
+.summary-note { color: var(--muted); font-size: 13px; text-align: right; }
+.table-panel { padding: 14px 22px; overflow-x: auto; }
+.episode-table { width: 100%; min-width: 390px; border-collapse: collapse; font-size: 14px; }
+.episode-table th, .episode-table td { padding: 13px 12px; text-align: left; vertical-align: middle; }
+.episode-table thead { background: var(--surface-soft); color: var(--ink); }
+.episode-table th { font-size: 12px; letter-spacing: 0.4px; }
+.episode-table th:first-child { border-radius: 7px 0 0 7px; }
+.episode-table th:last-child { border-radius: 0 7px 7px 0; }
+.episode-table td { border-bottom: 1px solid var(--line); }
+.episode-table tbody tr:last-child td { border-bottom: 0; }
+.episode-table tbody tr:hover { background: #f7faf6; }
+.episode-table td:first-child { width: 65%; }
+.episode-table th:nth-child(2), .episode-table td:nth-child(2),
+.episode-table th:nth-child(3), .episode-table td:nth-child(3) { white-space: nowrap; }
+.episode-table th:last-child, .episode-table td:last-child { text-align: right; }
+.episode-table td:nth-child(n+2) { color: var(--muted); font-variant-numeric: tabular-nums; }
+.episode-table a { font-weight: 650; text-decoration: none; }
+.episode-table a:hover { text-decoration: underline; }
+
+/* 7. Responsive layouts and reduced motion */
 @media (max-width: 950px) {
     .podcast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .detail-page { gap: 20px; }
+    .podcast-sidebar { flex-basis: 225px; padding: 16px; }
     .catalog-toolbar { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 700px) {
@@ -217,6 +266,15 @@ a:focus-visible, input:focus-visible, audio:focus-visible {
     .catalog-toolbar { margin-bottom: 69px; }
     .catalog-filter { width: 100%; }
     .search-input { flex: 1; min-width: 0; }
+    .detail-page { flex-direction: column; padding-top: 26px; }
+    .podcast-sidebar, .detail-content { width: 100%; flex: auto; }
+    .sidebar-image { max-width: 230px; margin-inline: auto; }
+    .episodes-summary { padding: 20px; align-items: flex-start; flex-direction: column; }
+    .summary-note { text-align: left; }
+    .table-panel { padding: 10px; }
+    .episode-table { min-width: 0; font-size: 12px; }
+    .episode-table th, .episode-table td { padding: 10px 7px; }
+    .episode-table td:first-child { width: 55%; }
 }
 @media (max-width: 520px) {
     .podcast-grid { grid-template-columns: 1fr; }
